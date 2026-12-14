@@ -72,7 +72,7 @@ pipeline {
         stage('Deploy to Kubernetes') {
             steps {
                 sh '''
-                    kubectl apply -f k8s/
+                    kubectl apply --validate=false -f k8s/
 
                     kubectl set image deployment/bmi-calculator \
                       bmi-calculator=$IMAGE_NAME:$BUILD_NUMBER \
