@@ -26,14 +26,15 @@ pipeline {
             }
         }
 
-        stage('Security Audit') {
+         stage('Security Audit') {
             steps {
                 sh '''
                     docker run --rm \
                       -v "$WORKSPACE:/app" \
                       -w /app \
                       node:22-alpine \
-                      npm audit --omit=dev --audit-level=high
+                      npm audit --omit=dev --audit-level=high \
+                      --registry=https://registry.npmjs.org/
                 '''
             }
         }
